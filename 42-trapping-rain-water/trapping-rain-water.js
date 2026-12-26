@@ -3,21 +3,21 @@
  * @return {number}
  */
 var trap = function (height) {
-    let l = 0;
-    let r = height.length - 1;
-    let ans = 0;
-    let leftMax = height[0];
-    let rightMax = height[height.length - 1];
-    while (l < r) {
-        if (leftMax < rightMax) {
-            l++;
-            leftMax = Math.max(height[l], leftMax);
-            ans += leftMax - height[l];
+    let left = 0;
+    let right = height.length - 1;
+    let maxLeft = height[0];
+    let maxRight = height[right];
+    ans = 0;
+    while (left < right) {
+        if (maxLeft <= maxRight) {
+            left++;
+            maxLeft = Math.max(maxLeft, height[left]);
+            ans += maxLeft - height[left];
         }
-        else {
-            r--;
-            rightMax = Math.max(height[r], rightMax);
-            ans += rightMax - height[r];
+        else{
+            right--;
+            maxRight = Math.max(maxRight, height[right]);
+            ans += maxRight - height[right];
         }
     }
     return ans;
