@@ -4,34 +4,17 @@
  * @return {number}
  */
 var strStr = function (haystack, needle) {
-    let lps = Array(needle.length).fill(0);
-    let i = 0;
-    let j = 1;
-    while (j < needle.length) {
-        if (needle[i] == needle[j]) {
-            lps[j] = i + 1;
-            i++;
-            j++;
-        }
-        else {
-            if (i > 0) {
-                i = lps[i - 1];
+    for (let i = 0; i <= haystack.length - needle.length; i++) {
+        let j = 0;
+        let k = i;
+        while (j < needle.length) {
+            if (needle[j] == haystack[k]) {
+                j++;
+                k++;
             }
-            else j++;
+            else break;
         }
-    }
-    i = 0;
-    j = 0;
-    while (j < haystack.length) {
-        if (haystack[j] == needle[i]) {
-            i++;
-            j++;
-        }
-        else {
-            if (i > 0) i = lps[i - 1];
-            else j++;
-        }
-        if (i == needle.length) return j - needle.length;
+        if (j == needle.length) return i;
     }
     return -1;
 };
