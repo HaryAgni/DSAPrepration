@@ -4,24 +4,24 @@
  * @return {boolean}
  */
 var checkInclusion = function (s1, s2) {
+    if(s1.length>s2.length) return false;
     let hashA = Array(26).fill(0);
     let hashB = Array(26).fill(0);
-    let n = s1.length;
-    let m = s2.length;
     let base = 'a'.charCodeAt(0);
-    for (let i = 0; i < n; i++) {
-        hashA[s1.charCodeAt(i) - base]++;
-        hashB[s2.charCodeAt(i) - base]++;
+    for (let i = 0; i < s1.length; i++) {
+        ++hashA[s1[i].charCodeAt(0) - base];
+        ++hashB[s2[i].charCodeAt(0) - base];
     }
     let i = 0;
-    let j = i + n - 1;
-    while (j < m) {
+    let j = i + s1.length - 1;
+    while (j < s2.length - 1) {
         if (isHashSame(hashA, hashB)) return true;
-        hashB[s2.charCodeAt(i) - base]--;
+        --hashB[s2[i].charCodeAt(0) - base];
         i++;
         j++;
-        hashB[s2.charCodeAt(j) - base]++;
+        ++hashB[s2[j].charCodeAt(0) - base];
     }
+    if (isHashSame(hashA, hashB)) return true;
     return false;
 };
 var isHashSame = function (hashA, hashB) {
@@ -29,4 +29,4 @@ var isHashSame = function (hashA, hashB) {
         if (hashA[i] !== hashB[i]) return false;
     }
     return true;
-};
+}
