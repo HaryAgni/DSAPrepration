@@ -11,23 +11,13 @@
  * @return {number[]}
  */
 var postorderTraversal = function (root) {
-    let curr = root;
-    let stack = [];
-    let seen = null;
     let ans = [];
-    while (stack.length || curr) {
-        while (curr) {
-            stack.push(curr);
-            curr = curr.left;
-        }
-        let top = stack[stack.length - 1];
-        if (top.right && seen != top.right) {
-            curr = top.right;
-        } else {
-            ans.push(top.val);
-            seen = stack.pop();
-        }
-
+    function traversal(curr) {
+        if (!curr) return;
+        traversal(curr.left);
+        traversal(curr.right);
+        ans.push(curr.val);
     }
+    traversal(root);
     return ans;
 };
