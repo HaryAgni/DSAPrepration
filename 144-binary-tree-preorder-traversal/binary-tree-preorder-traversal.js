@@ -17,7 +17,6 @@ var preorderTraversal = function (root) {
     stack.push(root);
     while (stack.length) {
         let curr = stack.pop();
-        console.log(ans);
         ans.push(curr.val);
         curr.right && stack.push(curr.right);
         curr.left && stack.push(curr.left);
