@@ -10,18 +10,14 @@
  * @param {TreeNode} root
  * @return {number[]}
  */
-var inorderTraversal = function (root) {
-    let curr = root;
-    let stack = [];
+var inorderTraversal = function(root) {
     let ans = [];
-    while (curr || stack.length) {
-        while (curr) {
-            stack.push(curr);
-            curr = curr.left;
-        }
-        curr = stack.pop();
+    function traversal(curr) {
+        if (!curr) return;
+        traversal(curr.left);
         ans.push(curr.val);
-        curr = curr.right;
+        traversal(curr.right);
     }
+    traversal(root);
     return ans;
 };
